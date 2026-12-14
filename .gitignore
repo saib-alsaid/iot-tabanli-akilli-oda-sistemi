@@ -1,0 +1,53 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+*.iml
+*.iws
+.idea/
+.DS_Store
+pubspec.lock
+
+# Android
+android/app/google-services.json
+android/app/*.keystore
+android/key.properties
+android/local.properties
+android/app/src/main/res/values-night/
+.kotlin/
+android/.kotlin/
+
+# iOS
+ios/.generated/
+ios/Flutter/App.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/app.flx
+ios/Flutter/app.zip
+ios/Runner.xcworkspace/
+
+# macOS
+macos/Flutter/Generated.xcconfig
+macos/Runner.xcworkspace/
+
+# Windows/Linux
+windows/runner/
+linux/
+
+# Build outputs
+*.log
+*.orig
+
+# Secrets / credentials (git-ignored)
+firmware/secrets.h
+**/secrets.h
+**/secrets.json
+**/service-account*.json
+**/*-service-account.json
+**/google-services.json
+
+# Firebase
+firebase-debug.log
+lib/firebase_options.dart
+functions/node_modules/
+functions/.env.local

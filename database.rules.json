@@ -1,0 +1,87 @@
+{
+  "rules": {
+    "devicePairing": {
+      "$ownerUid": {
+        ".read": "auth !== null && auth.uid === $ownerUid",
+        ".write": "auth !== null && auth.uid === $ownerUid",
+        "$boardUid": {
+          ".read": "auth !== null && (auth.uid === $ownerUid || root.child('devicePairing').child($ownerUid).child($boardUid) === true)",
+          ".write": "auth !== null && auth.uid === $ownerUid"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth !== null && auth.uid === $uid",
+        ".write": "auth !== null && auth.uid === $uid",
+        "profile": {
+          ".read": "auth !== null && auth.uid === $uid",
+          ".write": "auth !== null && auth.uid === $uid"
+        },
+        "fcmTokens": {
+          "$token": {
+            ".read": "auth !== null && auth.uid === $uid",
+            ".write": "auth !== null && auth.uid === $uid"
+          }
+        }
+      }
+    },
+    "smart_room": {
+      "$ownerUid": {
+        ".read": "auth !== null && (auth.uid === $ownerUid || root.child('devicePairing').child($ownerUid).child(auth.uid) === true)",
+        "sensors": {
+          ".read": "auth !== null && (auth.uid === $ownerUid || root.child('devicePairing').child($ownerUid).child(auth.uid) === true)",
+          ".write": "auth !== null && root.child('devicePairing').child($ownerUid).child(auth.uid) === true"
+        },
+        "history": {
+          ".read": "auth !== null && (auth.uid === $ownerUid || root.child('devicePairing').child($ownerUid).child(auth.uid) === true)",
+          ".write": "auth !== null && root.child('devicePairing').child($ownerUid).child(auth.uid) === true"
+        },
+        "events": {
+          ".read": "auth !== null && (auth.uid === $ownerUid || root.child('devicePairing').child($ownerUid).child(auth.uid) === true)",
+          ".write": "auth !== null && root.child('devicePairing').child($ownerUid).child(auth.uid) === true"
+        },
+        "commands": {
+          ".read": "auth !== null && (auth.uid === $ownerUid || root.child('devicePairing').child($ownerUid).child(auth.uid) === true)",
+          ".write": "auth !== null && auth.uid === $ownerUid"
+        },
+        "settings": {
+          ".read": "auth !== null && (auth.uid === $ownerUid || root.child('devicePairing').child($ownerUid).child(auth.uid) === true)",
+          ".write": "auth !== null && auth.uid === $ownerUid",
+          "autoMode": { ".validate": "newData is boolean" },
+          "autoFan": { ".validate": "newData is boolean" },
+          "autoHeater": { ".validate": "newData is boolean" },
+          "targetTemp": { ".validate": "newData is number && newData >= 10 && newData <= 40" },
+          "minTemp": { ".validate": "newData is number && newData >= 10 && newData <= 40" },
+          "maxTemp": { ".validate": "newData is number && newData >= 10 && newData <= 40" },
+          "hysteresis": { ".validate": "newData is number && newData >= 0 && newData <= 5" },
+          "minHumidity": { ".validate": "newData is number && newData >= 0 && newData <= 100" },
+          "maxHumidity": { ".validate": "newData is number && newData >= 0 && newData <= 100" },
+          "gasAlertThreshold": { ".validate": "newData is number && newData >= 0 && newData <= 100" },
+          "heaterMaxRuntimeMinutes": { ".validate": "newData is number && newData >= 1 && newData <= 1440" },
+          "heaterCooldownMinutes": { ".validate": "newData is number && newData >= 0 && newData <= 120" },
+          "offlineTimeoutSeconds": { ".validate": "newData is number && newData >= 10 && newData <= 300" },
+          "heaterPowerW": { ".validate": "newData is number && newData >= 1 && newData <= 5000" },
+          "fanPowerW": { ".validate": "newData is number && newData >= 1 && newData <= 500" },
+          "electricityPriceTLPerKwh": { ".validate": "newData is number && newData >= 0 && newData <= 10" },
+          "notifTempHigh": { ".validate": "newData is boolean" },
+          "notifTempLow": { ".validate": "newData is boolean" },
+          "notifHumidityHigh": { ".validate": "newData is boolean" },
+          "notifHumidityLow": { ".validate": "newData is boolean" },
+          "notifGasHigh": { ".validate": "newData is boolean" },
+          "notifDeviceOffline": { ".validate": "newData is boolean" },
+          "notifDeviceOnline": { ".validate": "newData is boolean" },
+          "notifSafetyLock": { ".validate": "newData is boolean" },
+          "notificationCooldownMinutes": { ".validate": "newData is number && newData >= 1 && newData <= 120" },
+          "quietHoursEnabled": { ".validate": "newData is boolean" },
+          "quietHoursStart": { ".validate": "newData is number && newData >= 0 && newData <= 23" },
+          "quietHoursEnd": { ".validate": "newData is number && newData >= 0 && newData <= 23" }
+        },
+        "alertState": {
+          ".read": "auth !== null && auth.uid === $ownerUid",
+          ".write": "false"
+        }
+      }
+    }
+  }
+}
